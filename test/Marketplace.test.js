@@ -33,14 +33,14 @@ describe("Marketplace", function () {
     return f;
   }
 
-  describe("Luồng đúng", function () {
-    it("đăng bán phát event ItemListed", async function () {
+  describe("Successful order flows", function () {
+    it("emits ItemListed when an item is listed", async function () {
       const { market, seller, price } = await loadFixture(deployFixture);
       await expect(market.connect(seller).listItem("iPhone 12", price))
         .to.emit(market, "ItemListed").withArgs(1, seller.address, "iPhone 12", price);
     });
 
-    it("mua hàng: tiền vào escrow, đơn ở trạng thái Paid", async function () {
+    it("deposits ETH into Escrow and creates a Paid order", async function () {
       const { market, escrow, buyer, price } = await loadFixture(listedFixture);
       await expect(market.connect(buyer).buyItem(1, { value: price }))
         .to.emit(market, "OrderCreated").withArgs(1, 1, buyer.address, price);
@@ -49,28 +49,28 @@ describe("Marketplace", function () {
       expect((await market.items(1)).active).to.equal(false);
     });
 
-    it("giao hàng thành công: escrow trả tiền cho người bán", async function () {
+    it("pays the seller when the buyer confirms delivery", async function () {
       const { market, escrow, seller, buyer, price } = await loadFixture(shippedFixture);
       await expect(market.connect(buyer).confirmDelivery(1))
         .to.changeEtherBalances([escrow, seller], [-price, price]);
       expect((await market.orders(1)).state).to.equal(S.Completed);
     });
 
-    it("người mua hủy đơn trước khi gửi hàng: được hoàn tiền", async function () {
+    it("refunds the buyer when they cancel before shipment", async function () {
       const { market, escrow, buyer, price } = await loadFixture(paidFixture);
       await expect(market.connect(buyer).cancelOrder(1))
         .to.changeEtherBalances([escrow, buyer], [-price, price]);
       expect((await market.orders(1)).state).to.equal(S.Refunded);
     });
 
-    it("tranh chấp: arbiter xử cho người bán", async function () {
+    it("pays the seller when the arbiter resolves a dispute in their favor", async function () {
       const { market, escrow, arbiter, seller, price } = await loadFixture(disputedFixture);
       await expect(market.connect(arbiter).resolveDispute(1, true))
         .to.changeEtherBalances([escrow, seller], [-price, price]);
       expect((await market.orders(1)).state).to.equal(S.Completed);
     });
 
-    it("tranh chấp: arbiter xử cho người mua", async function () {
+    it("refunds the buyer when the arbiter resolves a dispute in their favor", async function () {
       const { market, escrow, arbiter, buyer, price } = await loadFixture(disputedFixture);
       await expect(market.connect(arbiter).resolveDispute(1, false))
         .to.changeEtherBalances([escrow, buyer], [-price, price]);
@@ -78,26 +78,26 @@ describe("Marketplace", function () {
     });
   });
 
-  describe("Trường hợp lỗi (revert)", function () {
-    it("trả sai số tiền", async function () {
+  describe("Reverts", function () {
+    it("reverts with WrongPayment when the buyer sends the wrong amount", async function () {
       const { market, buyer } = await loadFixture(listedFixture);
       await expect(market.connect(buyer).buyItem(1, { value: 1n }))
         .to.be.revertedWithCustomError(market, "WrongPayment");
     });
 
-    it("người bán không được tự mua hàng của mình", async function () {
+    it("prevents sellers from buying their own items", async function () {
       const { market, seller, price } = await loadFixture(listedFixture);
       await expect(market.connect(seller).buyItem(1, { value: price }))
         .to.be.revertedWithCustomError(market, "SellerCannotBuy");
     });
 
-    it("người lạ không được xác nhận nhận hàng", async function () {
+    it("prevents an unrelated account from confirming delivery", async function () {
       const { market, other } = await loadFixture(shippedFixture);
       await expect(market.connect(other).confirmDelivery(1))
         .to.be.revertedWithCustomError(market, "NotBuyer");
     });
 
-    it("không xác nhận được khi hàng chưa gửi, và không xác nhận hai lần", async function () {
+    it("rejects delivery confirmation before shipment and after completion", async function () {
       const { market, buyer } = await loadFixture(paidFixture);
       await expect(market.connect(buyer).confirmDelivery(1))
         .to.be.revertedWithCustomError(market, "WrongState");
@@ -107,13 +107,13 @@ describe("Marketplace", function () {
         .to.be.revertedWithCustomError(f.market, "WrongState");
     });
 
-    it("chỉ arbiter được xử tranh chấp", async function () {
+    it("allows only the arbiter to resolve a dispute", async function () {
       const { market, buyer } = await loadFixture(disputedFixture);
       await expect(market.connect(buyer).resolveDispute(1, false))
         .to.be.revertedWithCustomError(market, "NotArbiter");
     });
 
-    it("arbiter không được xử đơn mà mình là một bên", async function () {
+    it("prevents the arbiter from resolving their own dispute", async function () {
       const { market, owner, seller, buyer, price } = await loadFixture(deployFixture);
       await market.connect(owner).setArbiter(seller.address);
       await market.connect(seller).listItem("Book", price);
@@ -124,35 +124,35 @@ describe("Marketplace", function () {
         .to.be.revertedWithCustomError(market, "ArbiterIsParty");
     });
   });
-  describe("Kiểm thử tích hợp giao diện / phân quyền bổ sung", function () {
-    it("chỉ Seller có thể gỡ món của chính mình", async function () {
+  describe("Additional access control and order checks", function () {
+    it("allows only the seller to delist their item", async function () {
       const { market, buyer, seller } = await loadFixture(listedFixture);
       await expect(market.connect(buyer).delistItem(1)).to.be.revertedWithCustomError(market, "NotSeller");
       await expect(market.connect(seller).delistItem(1)).to.emit(market, "ItemDelisted").withArgs(1);
       expect((await market.items(1)).active).to.equal(false);
     });
 
-    it("không thể mua lại sản phẩm đã mua", async function () {
+    it("prevents an already purchased item from being bought again", async function () {
       const { market, buyer, price } = await loadFixture(paidFixture);
       await expect(market.connect(buyer).buyItem(1, { value: price })).to.be.revertedWithCustomError(market, "ItemNotActive");
     });
 
-    it("không thể hoàn tiền sau khi Seller đã gửi hàng", async function () {
+    it("rejects buyer cancellation after shipment", async function () {
       const { market, buyer } = await loadFixture(shippedFixture);
       await expect(market.connect(buyer).cancelOrder(1)).to.be.revertedWithCustomError(market, "WrongState");
     });
 
-    it("Seller không thể giả làm Buyer để xác nhận nhận hàng", async function () {
+    it("prevents the seller from confirming delivery on behalf of the buyer", async function () {
       const { market, seller } = await loadFixture(shippedFixture);
       await expect(market.connect(seller).confirmDelivery(1)).to.be.revertedWithCustomError(market, "NotBuyer");
     });
 
-    it("Escrow chỉ chấp nhận lệnh từ Marketplace", async function () {
+    it("rejects direct Escrow release calls from accounts other than Marketplace", async function () {
       const { escrow, buyer } = await loadFixture(paidFixture);
       await expect(escrow.connect(buyer).release(1, buyer.address)).to.be.revertedWithCustomError(escrow, "OnlyMarketplace");
     });
 
-    it("không giải ngân hai lần sau khi tranh chấp được xử lý", async function () {
+    it("prevents a second payout after a dispute is resolved", async function () {
       const { market, arbiter } = await loadFixture(disputedFixture);
       await market.connect(arbiter).resolveDispute(1, true);
       await expect(market.connect(arbiter).resolveDispute(1, false)).to.be.revertedWithCustomError(market, "WrongState");

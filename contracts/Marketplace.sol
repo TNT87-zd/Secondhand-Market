@@ -13,7 +13,7 @@ contract Marketplace {
         string name;
     }
 
-    // Tối ưu gas: buyer(20B) + state(1B) + createdAt(5B) nằm chung 1 slot
+    // Gas optimization: buyer (20 bytes), state (1 byte), and createdAt (5 bytes) share one storage slot.
     struct Order {
         address buyer;
         OrderState state;
@@ -69,7 +69,7 @@ contract Marketplace {
         emit ArbiterChanged(_arbiter);
     }
 
-    // ---------- Người bán ----------
+    // ---------- Seller ----------
     function listItem(string calldata name, uint256 price) external returns (uint256 id) {
         if (bytes(name).length == 0) revert EmptyName();
         if (price == 0) revert InvalidPrice();
@@ -94,14 +94,14 @@ contract Marketplace {
         emit OrderShipped(orderId);
     }
 
-    // ---------- Người mua ----------
+    // ---------- Buyer ----------
     function buyItem(uint256 itemId) external payable returns (uint256 orderId) {
         Item storage it = items[itemId];
         if (!it.active) revert ItemNotActive();
         if (msg.sender == it.seller) revert SellerCannotBuy();
         if (msg.value != it.price) revert WrongPayment();
 
-        it.active = false; // khóa món đồ trước khi chuyển tiền
+        it.active = false; // Mark the item inactive before transferring ETH.
         orderId = ++orderCount;
         orders[orderId] = Order({
             buyer: msg.sender,
@@ -124,7 +124,7 @@ contract Marketplace {
         emit OrderCompleted(orderId);
     }
 
-    // Người mua hủy khi người bán chưa gửi hàng -> hoàn tiền
+    // The buyer can cancel for a refund before the seller ships.
     function cancelOrder(uint256 orderId) external {
         Order storage o = orders[orderId];
         if (msg.sender != o.buyer) revert NotBuyer();
@@ -134,7 +134,7 @@ contract Marketplace {
         emit OrderRefunded(orderId);
     }
 
-    // ---------- Tranh chấp ----------
+    // ---------- Disputes ----------
     function raiseDispute(uint256 orderId) external {
         Order storage o = orders[orderId];
         if (msg.sender != o.buyer && msg.sender != o.seller) revert NotParty();

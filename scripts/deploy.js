@@ -12,7 +12,7 @@ async function main() {
   console.log("Escrow     :", await market.escrow());
   console.log("Arbiter    :", arbiter.address);
 
-  // Xuất địa chỉ + ABI cho front-end
+  // Export the contract address and ABI for the frontend.
   const artifact = await hre.artifacts.readArtifact("Marketplace");
   fs.writeFileSync(
     "frontend/contract.js",

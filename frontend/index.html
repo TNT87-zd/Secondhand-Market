@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -107,70 +107,70 @@ footer{margin-left:246px;padding:25px;font-size:11px}.banner{border-radius:11px;
 </style>
 </head>
 <body>
-<aside class="app-sidebar" aria-label="Điều hướng chính">
+<aside class="app-sidebar" aria-label="Main navigation">
   <div class="sidebar-logo"><span class="sidebar-mark">◈</span><div><strong>ReMarket</strong><small>WEB3 ESCROW MARKETPLACE</small></div></div>
-  <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
-  <nav class="sidebar-nav" aria-label="Các trang">
-    <button class="tab on" data-tab="market"><span>◫</span> Khám phá chợ</button>
-    <button class="tab" data-tab="orders"><span>▣</span> Đơn hàng của tôi</button>
-    <button class="tab" data-tab="arb" id="tArbSidebar" style="display:none"><span>⚖</span> Xử lý tranh chấp</button>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="sidebar-nav" aria-label="Pages">
+    <button class="tab on" data-tab="market"><span>◫</span> Browse marketplace</button>
+    <button class="tab" data-tab="orders"><span>▣</span> My orders</button>
+    <button class="tab" data-tab="arb" id="tArbSidebar" style="display:none"><span>⚖</span> Resolve disputes</button>
     <button class="tab" data-tab="feed"><span>↗</span> Blockchain activity</button>
-    <button class="tab" data-tab="guide"><span>◇</span> Cơ chế ký quỹ</button>
+    <button class="tab" data-tab="guide"><span>◇</span> Escrow guide</button>
   </nav>
-  <div class="sidebar-bottom"><div class="chain-badge"><i></i><div><b>Ganache local</b><small>Ethereum • Chain ID 1337</small></div></div><p>Thanh toán an toàn thông qua hợp đồng Escrow. Chỉ sử dụng ETH thử nghiệm.</p><small>Solidity 0.8 · Hardhat · MetaMask</small></div>
+  <div class="sidebar-bottom"><div class="chain-badge"><i></i><div><b>Ganache local</b><small>Ethereum • Chain ID 1337</small></div></div><p>Payments use the Escrow contract and test ETH.</p><small>Solidity 0.8 · Hardhat · MetaMask</small></div>
 </aside>
 <div class="top"><div class="bar">
-  <div class="logo"><i>🛒</i><div>SecondHand Escrow<small>Mua bán đồ cũ an toàn trên Ethereum</small></div></div>
+  <div class="logo"><i>🛒</i><div>SecondHand Escrow<small>Second-hand trading on Ethereum</small></div></div>
   <div class="wallet">
     <span class="chip net" id="net"></span>
     <span class="chip role" id="role"></span>
     <span class="chip" id="bal"></span>
     <span class="chip" id="acc"></span>
-    <button class="btn ghost icon" id="theme" title="Sáng/Tối">🌓</button>
-    <button class="btn pri" id="connectBtn">Kết nối MetaMask</button>
+    <button class="btn ghost icon" id="theme" title="Toggle light or dark mode">🌓</button>
+    <button class="btn pri" id="connectBtn">Connect MetaMask</button>
   </div>
 </div></div>
 
 <main>
   <div id="warn"></div>
   <div class="eyebrow">SECONDHAND / ETHEREUM / ESCROW</div>
-  <div class="page-intro"><div><h1>Marketplace <span>Dashboard</span></h1><p>Khám phá sản phẩm, giao dịch bằng ETH và theo dõi vòng đời ký quỹ trên Blockchain.</p></div><div class="live-tag"><span class="live-dot"></span> Dữ liệu on-chain</div></div>
-  <div class="hero"><div class="hero-copy"><div class="hero-kicker">✦ BẢO VỆ MỌI GIAO DỊCH</div><h2>Trao đổi đồ cũ.<br><span>An tâm từng giao dịch.</span></h2>
-    <p>Người mua khóa ETH trong Escrow. Người bán chỉ được nhận tiền sau khi giao hàng thành công; Arbiter phân xử khi có tranh chấp.</p>
-    <button class="hero-cta" id="heroExplore" type="button">Khám phá sản phẩm <span>↗</span></button></div><div class="hero-visual" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-lock">◇<span>🔒</span></div><div class="floating-chip chip-one">✓ Smart contract</div><div class="floating-chip chip-two">ETH · Escrow secured</div></div></div>
+  <div class="page-intro"><div><h1>Marketplace <span>Dashboard</span></h1><p>Browse listings, pay in ETH, and track orders on-chain.</p></div><div class="live-tag"><span class="live-dot"></span> On-chain data</div></div>
+  <div class="hero"><div class="hero-copy"><div class="hero-kicker">✦ ESCROW PAYMENTS</div><h2>Buy and sell second-hand.<br><span>Pay through escrow.</span></h2>
+    <p>Buyers deposit ETH in Escrow. The seller is paid after buyer confirmation or a favorable arbiter ruling.</p>
+    <button class="hero-cta" id="heroExplore" type="button">Browse listings <span>↗</span></button></div><div class="hero-visual" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-lock">◇<span>🔒</span></div><div class="floating-chip chip-one">✓ Smart contract</div><div class="floating-chip chip-two">ETH · Escrow secured</div></div></div>
   <div id="tip"></div>
 
-  <div class="section-head"><div><span class="section-kicker">THỊ TRƯỜNG THỜI GIAN THỰC</span><h2>Tổng quan hệ thống</h2></div><span class="section-caption">Nguồn: Marketplace.sol và Escrow.sol</span></div>
+  <div class="section-head"><div><span class="section-kicker">LIVE MARKETPLACE</span><h2>Marketplace overview</h2></div><span class="section-caption">Source: Marketplace.sol and Escrow.sol</span></div>
   <div class="stats">
-    <div class="stat"><b id="sItems">0</b><span>Món đang bán</span></div>
-    <div class="stat"><b id="sOrders">0</b><span>Tổng đơn hàng</span></div>
-    <div class="stat"><b id="sEscrow">0</b><span>ETH đang khóa trong Escrow</span></div>
-    <div class="stat"><b id="sDone">0</b><span>Đơn hoàn tất</span></div>
-    <div class="stat"><b id="sDisp">0</b><span>Đơn tranh chấp</span></div>
+    <div class="stat"><b id="sItems">0</b><span>Active listings</span></div>
+    <div class="stat"><b id="sOrders">0</b><span>Total orders</span></div>
+    <div class="stat"><b id="sEscrow">0</b><span>ETH held in Escrow</span></div>
+    <div class="stat"><b id="sDone">0</b><span>Completed orders</span></div>
+    <div class="stat"><b id="sDisp">0</b><span>Disputed orders</span></div>
   </div>
 
   <div class="panel list-panel">
-    <div class="panel-heading"><div><span class="section-kicker">SELLER SPACE</span><h3>Đăng bán sản phẩm</h3><p>Đưa sản phẩm lên Marketplace bằng một giao dịch trên Ganache.</p></div><span class="small-icon">＋</span></div>
+    <div class="panel-heading"><div><span class="section-kicker">SELLER SPACE</span><h3>List an item</h3><p>Publish a listing with a transaction on Ganache.</p></div><span class="small-icon">＋</span></div>
     <div class="row">
-      <input id="name" placeholder="Tên món đồ (vd: iPhone 12 Pro)" maxlength="60">
-      <input id="price" type="number" step="0.01" min="0" placeholder="Giá (ETH)" style="max-width:170px">
-      <button class="btn pri" data-act="list">Đăng bán</button>
+      <input id="name" placeholder="Item name (e.g., iPhone 12 Pro)" maxlength="60">
+      <input id="price" type="number" step="0.01" min="0" placeholder="Price (ETH)" style="max-width:170px">
+      <button class="btn pri" data-act="list">List item</button>
     </div>
   </div>
 
-  <div class="section-head catalog-head"><div><span class="section-kicker">KHÁM PHÁ & QUẢN LÝ</span><h2>Không gian giao dịch</h2></div><span class="section-caption">Thao tác được xác thực bởi smart contract</span></div>
+  <div class="section-head catalog-head"><div><span class="section-kicker">BROWSE & MANAGE</span><h2>Trading activity</h2></div><span class="section-caption">The smart contract validates each action.</span></div>
   <div class="tabs">
-    <button class="tab on" data-tab="market">Chợ</button>
-    <button class="tab" data-tab="orders" id="tOrders">Đơn của tôi</button>
-    <button class="tab" data-tab="arb" id="tArb" style="display:none">Tranh chấp</button>
-    <button class="tab" data-tab="feed">Hoạt động</button>
-    <button class="tab" data-tab="guide">Cách hoạt động</button>
+    <button class="tab on" data-tab="market">Marketplace</button>
+    <button class="tab" data-tab="orders" id="tOrders">My orders</button>
+    <button class="tab" data-tab="arb" id="tArb" style="display:none">Disputes</button>
+    <button class="tab" data-tab="feed">Activity</button>
+    <button class="tab" data-tab="guide">How it works</button>
   </div>
 
   <section id="market">
     <div class="row filters" style="margin-bottom:14px">
-      <input id="q" placeholder="Tìm món đồ...">
-      <select id="sort" style="max-width:200px"><option value="new">Mới nhất</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select>
+      <input id="q" placeholder="Search listings...">
+      <select id="sort" style="max-width:200px"><option value="new">Newest first</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select>
     </div>
     <div id="marketList"><div class="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
   </section>
@@ -179,17 +179,17 @@ footer{margin-left:246px;padding:25px;font-size:11px}.banner{border-radius:11px;
   <section id="feed" style="display:none"></section>
   <section id="guide" style="display:none"></section>
 </main>
-<footer>© ReMarket • SecondHand Escrow • Mạng phát triển Ganache · Gas đã dùng trong phiên: <b id="gasSum">0</b></footer>
+<footer>© ReMarket • SecondHand Escrow • Ganache development network · Gas used this session: <b id="gasSum">0</b></footer>
 
 <div id="toasts"></div>
-<div id="modal"><div class="box"><h3 id="mT"></h3><p id="mB"></p><div class="acts"><button class="btn ghost" id="mNo">Hủy</button><button class="btn pri" id="mYes">Xác nhận</button></div></div></div>
+<div id="modal"><div class="box"><h3 id="mT"></h3><p id="mB"></p><div class="acts"><button class="btn ghost" id="mNo">Cancel</button><button class="btn pri" id="mYes">Confirm</button></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script src="contract.js"></script>
 <script>
 const CHAIN_ID = 1337n;
-const STATE_NAME = ["Đã thanh toán","Đang giao","Hoàn tất","Tranh chấp","Đã hoàn tiền"];
-const ERR = {WrongPayment:"Sai số tiền thanh toán",SellerCannotBuy:"Người bán không được mua món của chính mình",NotBuyer:"Bạn không phải người mua của đơn này",NotSeller:"Bạn không phải người bán",NotArbiter:"Chỉ Arbiter mới được xử tranh chấp",NotParty:"Bạn không thuộc đơn hàng này",WrongState:"Đơn hàng không ở trạng thái phù hợp",ItemNotActive:"Món đồ không còn được bán",ArbiterIsParty:"Arbiter không được xử đơn mà mình tham gia",EmptyName:"Tên món đồ đang trống",InvalidPrice:"Giá phải lớn hơn 0",NotOwner:"Chỉ Owner mới có quyền này"};
+const STATE_NAME = ["Paid", "Shipped", "Completed", "Disputed", "Refunded"];
+const ERR = {WrongPayment:"Payment must match the listed price",SellerCannotBuy:"Sellers cannot buy their own items",NotBuyer:"Only the buyer for this order can do that",NotSeller:"Only the seller can do that",NotArbiter:"Only the arbiter can resolve disputes",NotParty:"Only the buyer or seller for this order can do that",WrongState:"This action is unavailable in the current order state",ItemNotActive:"This item is no longer available",ArbiterIsParty:"The arbiter cannot resolve a dispute involving their own order",EmptyName:"Enter an item name",InvalidPrice:"The price must be greater than zero",NotOwner:"Only the contract owner can do that"};
 
 let provider, market, account, owner, arbiter, escrowAddr, busy = false, modalOpen = false, gasSum = 0n, chainReady = false;
 let DB = { items: [], orders: [], events: [] };
@@ -199,8 +199,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;"
 const same = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
 const short = (a) => a.slice(0, 6) + "..." + a.slice(-4);
 const eth = (w) => { const n = Number(ethers.formatEther(w)); return n % 1 === 0 ? String(n) : n.toFixed(4).replace(/0+$/, ""); };
-const fmtTime = (s) => new Date(s * 1000).toLocaleString("vi-VN");
+const fmtTime = (s) => new Date(s * 1000).toLocaleString("en-US");
 
+// Keep icon matching compatible with existing Vietnamese listing names.
 function emojiFor(name) {
   const n = name.toLowerCase();
   const map = [[/iphone|samsung|phone|điện thoại|dien thoai|xiaomi|oppo/,"📱"],[/laptop|macbook|máy tính|may tinh|pc/,"💻"],[/sách|sach|book|truyện/,"📚"],[/áo|quần|giày|dép|túi|shirt|shoe|jacket/,"👕"],[/xe|bike|đạp|dap/,"🚲"],[/tai nghe|airpod|headphone|loa/,"🎧"],[/đồng hồ|dong ho|watch/,"⌚"],[/game|ps4|ps5|switch|xbox/,"🎮"],[/bàn|ghế|tủ|giường|ban|ghe/,"🪑"],[/camera|máy ảnh|may anh/,"📷"]];
@@ -227,7 +228,7 @@ function confirmBox(title, body, okText, tone = "pri") {
 function countTo(el, to, dec = 0) {
   const from = parseFloat(el.dataset.v || "0"); el.dataset.v = to;
   const t0 = performance.now();
-  const step = (t) => { const k = Math.min(1, (t - t0) / 500); el.textContent = dec ? (from + (to - from) * k).toFixed(dec).replace(/\.?0+$/, "") : Math.round(from + (to - from) * k).toLocaleString("vi-VN"); if (k < 1) requestAnimationFrame(step); };
+  const step = (t) => { const k = Math.min(1, (t - t0) / 500); el.textContent = dec ? (from + (to - from) * k).toFixed(dec).replace(/\.?0+$/, "") : Math.round(from + (to - from) * k).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
 
@@ -238,8 +239,8 @@ async function switchNet() {
 }
 
 async function connect() {
-  if (!window.ethereum) return toast("Hãy cài MetaMask trước", "err");
-  if (typeof CONTRACT === "undefined") return toast("Thiếu contract.js, hãy chạy lại deploy.js", "err");
+  if (!window.ethereum) return toast("Install MetaMask to connect your wallet", "err");
+  if (typeof CONTRACT === "undefined") return toast("contract.js is missing. Run the deployment script to regenerate it.", "err");
   provider = new ethers.BrowserProvider(window.ethereum);
   await provider.send("eth_requestAccounts", []);
   const signer = await provider.getSigner();
@@ -249,39 +250,39 @@ async function connect() {
   const bad = net.chainId !== CHAIN_ID;
   $("net").style.display = "inline-block";
   $("net").className = "chip net" + (bad ? " bad" : ""); $("net").style.display = "inline-block";
-  $("net").textContent = bad ? "Sai mạng" : "Ganache · 1337";
-  $("warn").innerHTML = bad ? `<div class="banner warn"><span>Bạn đang ở sai mạng. MetaMask cần chuyển sang Ganache (Chain ID 1337).</span><button class="btn pri" id="swBtn">Chuyển sang Ganache</button></div>` : "";
+  $("net").textContent = bad ? "Wrong network" : "Ganache · 1337";
+  $("warn").innerHTML = bad ? `<div class="banner warn"><span>Switch MetaMask to Ganache (chain ID 1337).</span><button class="btn pri" id="swBtn">Switch to Ganache</button></div>` : "";
   if (bad) { $("swBtn").onclick = async () => { await switchNet(); location.reload(); }; chainReady = false; return; }
   const deployedCode = await provider.getCode(CONTRACT.address);
-  if (deployedCode === "0x") { chainReady = false; toast("Chưa có Marketplace tại địa chỉ trong contract.js trên Ganache. Kiểm tra workspace hoặc deploy.", "err"); return; }
+  if (deployedCode === "0x") { chainReady = false; toast("No Marketplace contract was found at the configured address. Check the Ganache workspace or deploy the contract.", "err"); return; }
   chainReady = true;
-  $("connectBtn").textContent = "Đã kết nối"; $("connectBtn").disabled = true;
-  try { escrowAddr = await market.escrow(); } catch (e) { toast("Không đọc được contract. Hãy deploy lại rồi Ctrl+F5", "err"); return; }
+  $("connectBtn").textContent = "Connected"; $("connectBtn").disabled = true;
+  try { escrowAddr = await market.escrow(); } catch (e) { toast("Could not read the contract. Redeploy it and reload the page.", "err"); return; }
   await refresh(true);
 }
 
 async function simulateAndSend(name, args, value, okMsg) {
-  if (!chainReady || !market) return toast("Vui lòng kết nối đúng mạng Ganache và xác minh hợp đồng trước.", "err");
-  if (busy) return toast("Đang xử lý giao dịch trước đó, vui lòng không gửi lặp.");
+  if (!chainReady || !market) return toast("Connect to Ganache and verify the contract first.", "err");
+  if (busy) return toast("A transaction is already pending.");
   const ov = value ? { value } : {};
   try { await market[name].staticCall(...args, ov); }
-  catch (e) { return toast("Giao dịch bị từ chối: " + errText(e), "err"); }
+  catch (e) { return toast("Transaction simulation failed: " + errText(e), "err"); }
   if (busy) return;
   busy = true;
   try {
-    toast("Hãy xác nhận trong MetaMask...");
+    toast("Confirm the transaction in MetaMask...");
     const tx = await market[name](...args, ov);
-    toast("Đang chờ xác nhận block...");
+    toast("Waiting for the transaction to be mined...");
     const rc = await tx.wait();
-    if (!rc || rc.status !== 1) throw new Error("Giao dịch không được xác nhận thành công");
+    if (!rc || rc.status !== 1) throw new Error("The transaction failed to confirm");
     gasSum += rc.gasUsed; $("gasSum").textContent = gasSum.toLocaleString("en-US");
     toast(`${okMsg}  Gas: ${rc.gasUsed.toLocaleString("en-US")} · Tx: ${tx.hash}`, "ok");
-  } catch (e) { toast("Lỗi: " + errText(e), "err"); }
+  } catch (e) { toast("Error: " + errText(e), "err"); }
   busy = false;
   await refresh(true);
 }
 function errText(e) {
-  if (e.code === "ACTION_REJECTED") return "Bạn đã từ chối giao dịch trong MetaMask";
+  if (e.code === "ACTION_REJECTED") return "You rejected the transaction in MetaMask";
   const n = e.revert?.name || e.info?.error?.data?.name;
   return ERR[n] || n || e.shortMessage || e.message;
 }
@@ -321,41 +322,41 @@ function needsAction(o) {
 }
 function hintFor(o) {
   const b = same(o.buyer, account), s = same(o.seller, account), a = same(arbiter, account);
-  if (o.state === 0) return s ? "Hãy gửi hàng rồi bấm Đã gửi hàng." : b ? "Chờ người bán gửi hàng. Bạn vẫn có thể hủy đơn để lấy lại tiền." : "Tiền đang nằm trong Escrow.";
-  if (o.state === 1) return b ? "Nhận hàng ổn thì bấm Đã nhận hàng, có vấn đề thì Khiếu nại." : s ? "Chờ người mua xác nhận đã nhận hàng." : "Hàng đang trên đường giao.";
-  if (o.state === 2) return "Giao dịch hoàn tất, Escrow đã chuyển tiền cho người bán.";
-  if (o.state === 3) return a ? "Hãy xem xét và quyết định trả tiền cho bên nào." : "Đang chờ Arbiter phân xử.";
-  return "Escrow đã hoàn tiền cho người mua.";
+  if (o.state === 0) return s ? "Ship the item, then select Mark as shipped." : b ? "The seller has yet to ship. You can still cancel for a refund." : "Escrow is holding the payment.";
+  if (o.state === 1) return b ? "Confirm delivery if the item arrived as expected. If there is a problem, raise a dispute." : s ? "Waiting for the buyer to confirm delivery." : "The item is on its way.";
+  if (o.state === 2) return "The order is complete. Escrow paid the seller.";
+  if (o.state === 3) return a ? "Review the dispute and choose who receives the funds." : "Waiting for the arbiter to resolve the dispute.";
+  return "Escrow refunded the buyer.";
 }
 function orderCard(o) {
   const it = DB.items[o.itemId - 1], st = o.state, b = same(o.buyer, account), s = same(o.seller, account);
-  const S = [["Thanh toán", st === 0 ? "cur" : "done"], ["Giao hàng", st === 0 ? "" : st === 1 ? "cur" : st === 3 ? "flag" : st === 4 ? "" : "done"], ["Kết thúc", st === 2 ? "done" : st === 4 ? "flag" : ""]];
-  if (st === 3) S[1][0] = "Tranh chấp"; if (st === 4) S[2][0] = "Hoàn tiền";
+  const S = [["Payment", st === 0 ? "cur" : "done"], ["Shipment", st === 0 ? "" : st === 1 ? "cur" : st === 3 ? "flag" : st === 4 ? "" : "done"], ["Outcome", st === 2 ? "done" : st === 4 ? "flag" : ""]];
+  if (st === 3) S[1][0] = "Dispute"; if (st === 4) S[2][0] = "Refunded";
   const steps = S.map((x, k) => `<div class="st ${x[1]}"><i>${x[1] === "done" ? "✓" : k + 1}</i>${x[0]}</div>`).join("");
   let a = "";
-  if (s && st === 0) a += `<button class="btn pri" data-act="ship" data-id="${o.id}">Đã gửi hàng</button>`;
-  if (b && st === 0) a += `<button class="btn ghost" data-act="cancel" data-id="${o.id}">Hủy đơn, hoàn tiền</button>`;
-  if (b && st === 1) a += `<button class="btn ok" data-act="confirm" data-id="${o.id}">Đã nhận hàng</button>`;
-  if ((b || s) && st === 1) a += `<button class="btn bad" data-act="dispute" data-id="${o.id}">Khiếu nại</button>`;
-  if (same(arbiter, account) && st === 3) a += `<button class="btn ok" data-act="toSeller" data-id="${o.id}">Trả tiền cho người bán</button><button class="btn bad" data-act="toBuyer" data-id="${o.id}">Hoàn tiền cho người mua</button>`;
-  return `<div class="order"><div class="oh"><b>${emojiFor(it.name)} Đơn #${o.id} · ${esc(it.name)} · ${eth(o.amount)} ETH</b><span class="badge b${st}">${STATE_NAME[st]}</span></div>
+  if (s && st === 0) a += `<button class="btn pri" data-act="ship" data-id="${o.id}">Mark as shipped</button>`;
+  if (b && st === 0) a += `<button class="btn ghost" data-act="cancel" data-id="${o.id}">Cancel and get a refund</button>`;
+  if (b && st === 1) a += `<button class="btn ok" data-act="confirm" data-id="${o.id}">Confirm delivery</button>`;
+  if ((b || s) && st === 1) a += `<button class="btn bad" data-act="dispute" data-id="${o.id}">Raise a dispute</button>`;
+  if (same(arbiter, account) && st === 3) a += `<button class="btn ok" data-act="toSeller" data-id="${o.id}">Pay seller</button><button class="btn bad" data-act="toBuyer" data-id="${o.id}">Refund buyer</button>`;
+  return `<div class="order"><div class="oh"><b>${emojiFor(it.name)} Order #${o.id} · ${esc(it.name)} · ${eth(o.amount)} ETH</b><span class="badge b${st}">${STATE_NAME[st]}</span></div>
   <div class="steps">${steps}</div>
-  <div class="mute">Người mua: ${esc(o.buyer)}${b ? '<span class="me">(BẠN)</span>' : ""}<br>Người bán: ${esc(o.seller)}${s ? '<span class="me">(BẠN)</span>' : ""}<br>Tạo lúc: ${fmtTime(o.createdAt)}</div>
+  <div class="mute">Buyer: ${esc(o.buyer)}${b ? '<span class="me">(YOU)</span>' : ""}<br>Seller: ${esc(o.seller)}${s ? '<span class="me">(YOU)</span>' : ""}<br>Created: ${fmtTime(o.createdAt)}</div>
   <div class="hint">💡 ${hintFor(o)}</div><div class="acts">${a}</div></div>`;
 }
 function describe(l) {
   const A = l.args, n = l.eventName;
   const it = (id) => DB.items[Number(id) - 1]?.name || "#" + id;
   const m = {
-    ItemListed: ["🏷️", `Đăng bán "${esc(A.name)}" giá ${eth(A.price)} ETH`, "Người bán " + short(A.seller)],
-    ItemDelisted: ["🗑️", `Gỡ bán ${esc(it(A.itemId))}`, ""],
-    OrderCreated: ["🛒", `Đơn #${A.orderId} được tạo, ${eth(A.amount)} ETH vào Escrow`, "Người mua " + short(A.buyer)],
-    OrderShipped: ["📦", `Đơn #${A.orderId}: người bán đã gửi hàng`, ""],
-    OrderCompleted: ["✅", `Đơn #${A.orderId} hoàn tất, tiền chuyển cho người bán`, ""],
-    OrderRefunded: ["↩️", `Đơn #${A.orderId} được hoàn tiền cho người mua`, ""],
-    DisputeRaised: ["⚠️", `Đơn #${A.orderId} bị khiếu nại`, "Bởi " + short(A.by)],
-    DisputeResolved: ["⚖️", `Arbiter đã xử đơn #${A.orderId}`, "Bên thắng " + short(A.winner)],
-    ArbiterChanged: ["🔑", "Đổi Arbiter", short(A.newArbiter)],
+    ItemListed: ["🏷️", `Listed "${esc(A.name)}" for ${eth(A.price)} ETH`, "Seller " + short(A.seller)],
+    ItemDelisted: ["🗑️", `Delisted ${esc(it(A.itemId))}`, ""],
+    OrderCreated: ["🛒", `Order #${A.orderId} created with ${eth(A.amount)} ETH in Escrow`, "Buyer " + short(A.buyer)],
+    OrderShipped: ["📦", `Order #${A.orderId}: seller marked the item as shipped`, ""],
+    OrderCompleted: ["✅", `Order #${A.orderId} completed and the seller was paid`, ""],
+    OrderRefunded: ["↩️", `Order #${A.orderId} refunded to the buyer`, ""],
+    DisputeRaised: ["⚠️", `Order #${A.orderId} disputed`, "By " + short(A.by)],
+    DisputeResolved: ["⚖️", `Arbiter resolved order #${A.orderId}`, "Recipient " + short(A.winner)],
+    ArbiterChanged: ["🔑", "Arbiter changed", short(A.newArbiter)],
   }[n] || ["•", n, ""];
   return `<div class="ev"><div class="ic">${m[0]}</div><div><b>${m[1]}</b><div class="mute">${m[2]}${m[2] ? " · " : ""}${n} · block ${l.blockNumber} · ${fmtTime(blockTime[l.blockNumber])}</div></div></div>`;
 }
@@ -363,25 +364,25 @@ function describe(l) {
 function render(isArb, isOwn) {
   const mine = DB.orders.filter((o) => same(o.buyer, account) || same(o.seller, account) || isArb);
   const todo = DB.orders.filter(needsAction).length;
-  $("tip").innerHTML = `<div class="banner tip"><span>${isArb ? "Bạn là <b>Arbiter</b>: chỉ xử lý các đơn ở trạng thái Tranh chấp." : isOwn ? "Bạn là <b>Owner</b> (người triển khai hợp đồng). Hãy đổi sang ví Seller hoặc Buyer để thao tác mua bán." : "Bạn là <b>người dùng</b>: đăng bán để làm Seller, hoặc mua món đồ để làm Buyer."}</span><b>${todo ? `Có ${todo} đơn đang chờ bạn xử lý` : "Không có việc cần làm"}</b></div>`;
-  $("tOrders").innerHTML = "Đơn của tôi" + (todo ? `<em>${todo}</em>` : "");
+  $("tip").innerHTML = `<div class="banner tip"><span>${isArb ? "You are the <b>arbiter</b>. You can resolve disputed orders." : isOwn ? "You are the <b>owner</b> and deployed the contract. For the demo, switch to the seller or buyer wallet to trade." : "You are a <b>marketplace user</b>. List an item to sell or choose a listing to buy."}</span><b>${todo ? `Orders awaiting your action: ${todo}` : "No orders need your attention"}</b></div>`;
+  $("tOrders").innerHTML = "My orders" + (todo ? `<em>${todo}</em>` : "");
 
-  // Chợ
+  // Marketplace
   const q = $("q").value.trim().toLowerCase(), sort = $("sort").value;
   let list = DB.items.filter((x) => x.active && x.name.toLowerCase().includes(q));
   list.sort((a, b) => sort === "asc" ? (a.price < b.price ? -1 : 1) : sort === "desc" ? (a.price > b.price ? -1 : 1) : b.id - a.id);
-  $("marketList").innerHTML = list.length ? `<div class="grid">${list.map((x) => `<div class="item"><div class="pic" style="background:${grad(x.id)}">${emojiFor(x.name)}</div><b>#${x.id} ${esc(x.name)}</b><div class="price">${eth(x.price)} ETH</div><div class="mute">Người bán: ${esc(short(x.seller))}${same(x.seller, account) ? '<span class="me">(BẠN)</span>' : ""}</div>${same(x.seller, account) ? `<button class="btn ghost" data-act="delist" data-id="${x.id}">Gỡ bán</button>` : `<button class="btn pri" data-act="buy" data-id="${x.id}">Mua ngay</button>`}</div>`).join("")}</div>` : `<div class="empty">Không có món nào phù hợp</div>`;
+  $("marketList").innerHTML = list.length ? `<div class="grid">${list.map((x) => `<div class="item"><div class="pic" style="background:${grad(x.id)}">${emojiFor(x.name)}</div><b>#${x.id} ${esc(x.name)}</b><div class="price">${eth(x.price)} ETH</div><div class="mute">Seller: ${esc(short(x.seller))}${same(x.seller, account) ? '<span class="me">(YOU)</span>' : ""}</div>${same(x.seller, account) ? `<button class="btn ghost" data-act="delist" data-id="${x.id}">Delist</button>` : `<button class="btn pri" data-act="buy" data-id="${x.id}">Buy now</button>`}</div>`).join("")}</div>` : `<div class="empty">No listings match your search</div>`;
 
-  $("orders").innerHTML = mine.length ? mine.slice().reverse().map(orderCard).join("") : `<div class="empty">Bạn chưa có đơn hàng nào</div>`;
+  $("orders").innerHTML = mine.length ? mine.slice().reverse().map(orderCard).join("") : `<div class="empty">You have no orders yet</div>`;
   const dis = DB.orders.filter((o) => o.state === 3);
-  $("arb").innerHTML = dis.length ? dis.map(orderCard).join("") : `<div class="empty">Không có đơn tranh chấp</div>`;
-  $("feed").innerHTML = `<div class="panel"><h3>Nhật ký sự kiện trên blockchain</h3><div class="feed">${DB.events.length ? DB.events.map(describe).join("") : '<div class="empty">Chưa có sự kiện</div>'}</div></div>`;
-  $("guide").innerHTML = `<div class="panel"><h3>Luồng hoạt động</h3>
-    <div class="flow"><div><b>1. Đăng bán</b>Seller đăng món và giá</div><div><b>2. Mua</b>Buyer trả đúng giá, ETH vào Escrow</div><div><b>3. Giao hàng</b>Seller bấm Đã gửi hàng</div><div><b>4. Xác nhận</b>Buyer xác nhận, Escrow trả tiền Seller</div><div><b>5. Tranh chấp</b>Arbiter chọn bên nhận tiền</div></div>
-    <p class="mute">Trạng thái đơn (enum OrderState): Paid → Shipped → Completed. Nhánh phụ: Refunded (hủy trước khi gửi hàng) và Disputed → Completed hoặc Refunded.</p></div>
-    <div class="panel"><h3>Hợp đồng và bảo mật</h3>
+  $("arb").innerHTML = dis.length ? dis.map(orderCard).join("") : `<div class="empty">No disputed orders</div>`;
+  $("feed").innerHTML = `<div class="panel"><h3>On-chain event log</h3><div class="feed">${DB.events.length ? DB.events.map(describe).join("") : '<div class="empty">No events yet</div>'}</div></div>`;
+  $("guide").innerHTML = `<div class="panel"><h3>Order workflow</h3>
+    <div class="flow"><div><b>1. List</b>The seller sets an item name and price</div><div><b>2. Buy</b>The buyer pays the exact price into Escrow</div><div><b>3. Ship</b>The seller marks the order as shipped</div><div><b>4. Confirm</b>The buyer confirms delivery and Escrow pays the seller</div><div><b>5. Dispute</b>The arbiter chooses who receives the funds</div></div>
+    <p class="mute">OrderState follows Paid → Shipped → Completed. Cancellation before shipment leads to Refunded. A Disputed order can end as Completed or Refunded.</p></div>
+    <div class="panel"><h3>Contracts and security</h3>
     <p class="mute">Marketplace: <code>${CONTRACT.address}</code><br>Escrow: <code>${escrowAddr}</code><br>Arbiter: <code>${arbiter}</code></p>
-    <p class="mute">Checks-Effects-Interactions khi chuyển ETH · Tiền nằm ở Escrow, chỉ Marketplace gọi được · Kiểm tra vai trò và trạng thái bằng custom error · Arbiter không được xử đơn mà mình tham gia · Tên món được escape để chống XSS.</p></div>`;
+    <p class="mute">Escrow uses Checks-Effects-Interactions for ETH transfers. Only Marketplace can call its deposit and release functions. The contracts use custom errors for role and state checks. The arbiter cannot resolve their own disputes. Listing names are escaped to prevent XSS.</p></div>`;
 }
 
 document.addEventListener("click", async (e) => {
@@ -392,32 +393,32 @@ document.addEventListener("click", async (e) => {
     return;
   }
   const b = e.target.closest("button[data-act]"); if (!b) return;
-  if (!market || !chainReady) return toast("Hãy kết nối MetaMask với đúng Ganache trước", "err");
+  if (!market || !chainReady) return toast("Connect MetaMask to the configured Ganache network first", "err");
   const id = Number(b.dataset.id), act = b.dataset.act;
   if (act === "list") {
     const name = $("name").value.trim(), price = $("price").value.trim();
-    if (!name || !/^(?:\d+)(?:\.\d{1,18})?$/.test(price) || Number(price) <= 0) return toast("Nhập tên và giá ETH hợp lệ (tối đa 18 chữ số thập phân)", "err");
-    if (!(await confirmBox("Đăng bán món đồ", `Đăng "${name}" với giá ${price} ETH?`, "Đăng bán"))) return;
-    try { await simulateAndSend("listItem", [name, ethers.parseEther(price)], null, "Đã đăng bán."); } catch (e) { toast("Giá ETH không hợp lệ: " + errText(e), "err"); return; }
+    if (!name || !/^(?:\d+)(?:\.\d{1,18})?$/.test(price) || Number(price) <= 0) return toast("Enter an item name and a valid ETH price with up to 18 decimal places", "err");
+    if (!(await confirmBox("Confirm listing", `List "${name}" for ${price} ETH?`, "List item"))) return;
+    try { await simulateAndSend("listItem", [name, ethers.parseEther(price)], null, "Item listed."); } catch (e) { toast("Invalid ETH price: " + errText(e), "err"); return; }
     $("name").value = ""; $("price").value = ""; return;
   }
   const it = DB.items[id - 1], o = DB.orders[id - 1];
   const A = {
-    buy: ["Xác nhận mua hàng", `Bạn sẽ gửi ${it && eth(it.price)} ETH vào Escrow. Tiền chỉ chuyển cho người bán sau khi bạn xác nhận đã nhận hàng.`, "Mua ngay", "pri", "buyItem", [id], it?.price, "Đã mua hàng, tiền nằm trong Escrow."],
-    delist: ["Gỡ bán", "Món đồ sẽ không còn hiển thị trên chợ.", "Gỡ bán", "bad", "delistItem", [id], null, "Đã gỡ bán."],
-    ship: ["Xác nhận đã gửi hàng", "Đơn sẽ chuyển sang trạng thái Đang giao.", "Đã gửi hàng", "pri", "markShipped", [id], null, "Đã cập nhật: đang giao."],
-    cancel: ["Hủy đơn", `Escrow sẽ hoàn lại ${o && eth(o.amount)} ETH cho bạn.`, "Hủy đơn", "bad", "cancelOrder", [id], null, "Đã hủy đơn và hoàn tiền."],
-    confirm: ["Xác nhận đã nhận hàng", `Escrow sẽ chuyển ${o && eth(o.amount)} ETH cho người bán. Không thể hoàn tác.`, "Đã nhận hàng", "ok", "confirmDelivery", [id], null, "Hoàn tất, tiền đã chuyển cho người bán."],
-    dispute: ["Khiếu nại đơn hàng", "Tiền sẽ bị giữ lại cho đến khi Arbiter phân xử.", "Khiếu nại", "bad", "raiseDispute", [id], null, "Đã gửi khiếu nại."],
-    toSeller: ["Xử cho người bán", "Escrow sẽ chuyển tiền cho người bán.", "Trả cho người bán", "ok", "resolveDispute", [id, true], null, "Đã xử: trả tiền cho người bán."],
-    toBuyer: ["Xử cho người mua", "Escrow sẽ hoàn tiền cho người mua.", "Hoàn tiền người mua", "bad", "resolveDispute", [id, false], null, "Đã xử: hoàn tiền cho người mua."],
+    buy: ["Confirm purchase", `You will deposit ${it && eth(it.price)} ETH into Escrow. Escrow pays the seller if you confirm delivery or the arbiter rules in their favor.`, "Buy now", "pri", "buyItem", [id], it?.price, "Purchase complete. Escrow is holding the payment."],
+    delist: ["Delist", "The item will be removed from the marketplace.", "Delist", "bad", "delistItem", [id], null, "Item delisted."],
+    ship: ["Confirm shipment", "The order will move to Shipped.", "Mark as shipped", "pri", "markShipped", [id], null, "Order marked as shipped."],
+    cancel: ["Cancel order", `Escrow will refund ${o && eth(o.amount)} ETH to you.`, "Cancel order", "bad", "cancelOrder", [id], null, "Order canceled and refunded."],
+    confirm: ["Confirm delivery", `Escrow will send ${o && eth(o.amount)} ETH to the seller. This action is final.`, "Confirm delivery", "ok", "confirmDelivery", [id], null, "Order completed and seller paid."],
+    dispute: ["Dispute this order", "Escrow will hold the funds until the arbiter resolves the dispute.", "Raise a dispute", "bad", "raiseDispute", [id], null, "Dispute opened."],
+    toSeller: ["Resolve in favor of seller", "Escrow will pay the seller.", "Pay seller", "ok", "resolveDispute", [id, true], null, "Dispute resolved. Seller paid."],
+    toBuyer: ["Resolve in favor of buyer", "Escrow will refund the buyer.", "Refund buyer", "bad", "resolveDispute", [id, false], null, "Dispute resolved. Buyer refunded."],
   }[act];
   if (!A) return;
   if (!(await confirmBox(A[0], A[1], A[2], A[3]))) return;
   await simulateAndSend(A[4], A[5], A[6], A[7]);
 });
 
-$("connectBtn").onclick = () => connect().catch(e => toast("Không kết nối được MetaMask: " + errText(e), "err"));
+$("connectBtn").onclick = () => connect().catch(e => toast("Could not connect to MetaMask: " + errText(e), "err"));
 $("heroExplore").onclick = () => { const marketTab = document.querySelector('.tabs [data-tab="market"]'); marketTab.click(); document.getElementById('market').scrollIntoView({ behavior:'smooth', block:'start' }); };
 $("q").oninput = $("sort").onchange = () => { if (market) render(same(arbiter, account), same(owner, account)); };
 $("theme").onclick = () => {
